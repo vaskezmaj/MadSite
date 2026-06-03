@@ -1,0 +1,17 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+
+# Dependencies (none used, but just in case)
+node_modules/
+
+# Vercel
+.vercel
+
+# Logs / temp
+*.log
+shot_*.png

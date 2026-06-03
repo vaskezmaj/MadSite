@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Thank You – Madd Enterprise LLC</title>
+  <meta name="description" content="Thank you for scheduling your free consultation with Madd Enterprise LLC. Our team will be in touch shortly." />
+  <meta name="robots" content="noindex, follow" />
+  <link rel="canonical" href="https://madd-enterprise.site/thank-you.html" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <meta name="theme-color" content="#1E50E5" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a href="index.html" aria-label="Madd Enterprise LLC home">
+        <img src="assets/logo.svg" alt="Madd Enterprise LLC" class="logo" />
+      </a>
+      <div class="nav-cta">
+        <a href="index.html" class="btn btn-ghost">Back to Home</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="thanks">
+      <div class="container">
+        <div class="badge">
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+        <span class="eyebrow">Request received</span>
+        <h1>Thank you<span id="thanksName"></span>!</h1>
+        <p>Your free consultation request has been received. A member of the Madd Enterprise LLC team will reach out to you shortly to confirm the details.</p>
+
+        <div class="summary" id="summary" style="display:none;">
+          <div><span>Name</span><b id="sName">—</b></div>
+          <div><span>Email</span><b id="sEmail">—</b></div>
+          <div><span>Phone</span><b id="sPhone">—</b></div>
+          <div><span>Interested in</span><b id="sService">—</b></div>
+        </div>
+
+        <p style="font-size:16px;color:var(--muted);">In the meantime, feel free to explore more about how we work.</p>
+        <div class="actions">
+          <a href="index.html" class="btn btn-primary btn-lg">Back to Home</a>
+          <a href="index.html#services" class="btn btn-ghost btn-lg">View Services</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="assets/logo-white.svg" alt="Madd Enterprise LLC" class="logo" />
+          <p>Strategic consulting and dispatch services that help businesses improve coordination, streamline operations, and keep day-to-day workflows running smoothly.</p>
+          <div class="contact">
+            <a href="mailto:maddenterprisellc@gmail.com">maddenterprisellc@gmail.com</a>
+            <a href="tel:+381637015580">+381 63 7015580</a>
+            <span>30N Gould Street Ste R, Sheridan, Wyoming 82801</span>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="index.html#about">About Us</a></li>
+            <li><a href="index.html#services">Services</a></li>
+            <li><a href="index.html#why">Why Choose Us</a></li>
+            <li><a href="index.html#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="terms.html">Terms &amp; Conditions</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> Madd Enterprise LLC. All rights reserved.</span>
+        <div class="links">
+          <a href="terms.html">Terms &amp; Conditions</a>
+          <a href="privacy.html">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    try {
+      var lead = JSON.parse(localStorage.getItem("madd_lead") || "null");
+      if (lead) {
+        var full = (lead.firstName + " " + lead.lastName).trim();
+        if (lead.firstName) document.getElementById("thanksName").textContent = ", " + lead.firstName;
+        document.getElementById("sName").textContent = full || "—";
+        document.getElementById("sEmail").textContent = lead.email || "—";
+        document.getElementById("sPhone").textContent = lead.phone || "—";
+        document.getElementById("sService").textContent = lead.service || "—";
+        document.getElementById("summary").style.display = "block";
+      }
+    } catch (e) {}
+  </script>
+</body>
+</html>
